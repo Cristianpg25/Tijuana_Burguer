@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta extraída del local: rótulo verde-teal oscuro, sillas mostaza,
+     suelo de barro/terracota, madera y paredes cálidas en crudo. */
+  --color-ink: #16140f;
+  --color-ink-soft: #241f18;
+  --color-teal: #1c3934;
+  --color-teal-dark: #122522;
+  --color-mustard: #e3a73a;
+  --color-mustard-dark: #c68a24;
+  --color-mustard-light: #f1c877;
+  --color-terracotta: #b5602e;
+  --color-terracotta-dark: #8f4a22;
+  --color-cream: #f7efe1;
+  --color-cream-soft: #fbf6ec;
+  --color-wood: #8c5a34;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-teal: var(--color-teal);
+  --color-teal-dark: var(--color-teal-dark);
+  --color-mustard: var(--color-mustard);
+  --color-mustard-dark: var(--color-mustard-dark);
+  --color-mustard-light: var(--color-mustard-light);
+  --color-terracotta: var(--color-terracotta);
+  --color-terracotta-dark: var(--color-terracotta-dark);
+  --color-cream: var(--color-cream);
+  --color-cream-soft: var(--color-cream-soft);
+  --color-wood: var(--color-wood);
+
+  --font-display: var(--font-poppins);
+  --font-body: var(--font-inter);
+
+  --animate-float-slow: float 6s ease-in-out infinite;
+  --animate-float-slower: float 8s ease-in-out infinite;
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--float-rot, 0deg));
+    }
+    50% {
+      transform: translateY(-14px) rotate(var(--float-rot, 0deg));
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-cream-soft);
+  color: var(--color-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--color-mustard);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.bg-noise {
+  background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(0, 0, 0, 0.055) 1px,
+      transparent 0
+    );
+  background-size: 22px 22px;
+}
+
+.text-outline {
+  -webkit-text-stroke: 1.5px var(--color-cream);
+  color: transparent;
+}
