@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/BrandMark";
 import { cn } from "@/lib/cn";
 
-const MIN_VISIBLE_MS = 650;
+const MIN_VISIBLE_MS = 1900;
 const FADE_MS = 550;
 const FALLBACK_MS = 4000;
 
