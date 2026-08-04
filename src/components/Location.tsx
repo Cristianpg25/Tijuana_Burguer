@@ -1,5 +1,5 @@
+import Image from "next/image";
 import { Clock, MapPin, Navigation, Phone } from "lucide-react";
-import { Logo } from "@/components/Logo";
 import { siteConfig } from "@/lib/site-config";
 
 export function Location() {
@@ -15,34 +15,28 @@ export function Location() {
           </h2>
           <p className="mt-4 text-base leading-relaxed text-(--color-ink)/65 sm:text-lg">
             No somos una cadena: un único local donde controlamos cada
-            detalle de tu hamburguesa. Aquí nos encontrarás.
+            detalle de tu plato. Aquí nos encontrarás.
           </p>
         </div>
 
         <div className="mt-14 grid overflow-hidden rounded-3xl shadow-[0_10px_40px_rgba(22,20,15,0.1)] lg:grid-cols-2">
-          {/* Panel gráfico de marca, inspirado en la estética real del local */}
-          <div className="relative flex min-h-[320px] flex-col justify-between bg-(--color-teal) p-8 sm:min-h-[420px] sm:p-10">
-            <div
-              className="absolute inset-0 bg-noise opacity-[0.08]"
-              aria-hidden="true"
+          <div className="relative min-h-[340px] sm:min-h-[440px]">
+            <Image
+              src="/brand/local-2.jpg"
+              alt="Fachada de Tijuana Burger"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
             />
-            <div className="relative flex items-center justify-between">
-              <Logo className="text-(--color-cream-soft)" />
-              <span className="rounded-full border border-(--color-mustard)/40 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-widest text-(--color-mustard)">
-                Local único
-              </span>
+            <div className="absolute -bottom-2 -right-2 hidden w-44 overflow-hidden rounded-2xl border-4 border-(--color-cream-soft) shadow-xl sm:block sm:w-56">
+              <Image
+                src="/brand/local-1.jpg"
+                alt="Terraza de Tijuana Burger con vistas al mar"
+                width={280}
+                height={373}
+                className="h-auto w-full object-cover"
+              />
             </div>
-
-            <div className="relative mt-10 flex items-end gap-3">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <div
-                  key={i}
-                  className="h-16 w-9 rounded-t-full bg-(--color-mustard) sm:h-20 sm:w-11"
-                  style={{ opacity: 0.55 + i * 0.09 }}
-                />
-              ))}
-            </div>
-            <div className="relative -mx-8 -mb-8 mt-6 h-10 bg-(--color-terracotta) sm:-mx-10 sm:-mb-10 sm:h-12" />
           </div>
 
           {/* Datos del local */}
@@ -55,8 +49,6 @@ export function Location() {
                     Dirección
                   </div>
                   <p className="mt-1 text-sm leading-relaxed text-(--color-ink)/65">
-                    {siteConfig.address.line1}, {siteConfig.address.line2}
-                    <br />
                     {siteConfig.address.city}
                   </p>
                 </div>
@@ -83,13 +75,13 @@ export function Location() {
                 <Phone className="mt-0.5 shrink-0 text-(--color-terracotta)" size={22} />
                 <div>
                   <div className="font-display font-bold text-(--color-ink)">
-                    Teléfono
+                    Delivery &amp; Reservas
                   </div>
                   <a
-                    href={`tel:${siteConfig.phone}`}
+                    href={siteConfig.phoneDeliveryHref}
                     className="mt-1 block text-sm text-(--color-ink)/65 hover:text-(--color-ink)"
                   >
-                    {siteConfig.phoneDisplay}
+                    {siteConfig.phoneDelivery}
                   </a>
                 </div>
               </li>
@@ -105,7 +97,7 @@ export function Location() {
                 <Navigation size={16} /> Cómo Llegar
               </a>
               <a
-                href={`tel:${siteConfig.phone}`}
+                href={siteConfig.phoneReservasHref}
                 className="inline-flex items-center gap-2 rounded-full border border-(--color-ink)/15 px-6 py-3 text-sm font-bold text-(--color-ink) transition-colors hover:border-(--color-ink)"
               >
                 <Phone size={16} /> Llamar

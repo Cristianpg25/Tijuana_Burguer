@@ -38,6 +38,19 @@
   --animate-float-slower: float 8s ease-in-out infinite;
   --animate-marquee: marquee 28s linear infinite;
   --animate-spin-slow: spin 22s linear infinite;
+  --animate-breathe: breathe 2.3s ease-in-out infinite;
+
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(1);
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+    }
+    50% {
+      transform: scale(1.045);
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.5));
+    }
+  }
 
   @keyframes float {
     0%,

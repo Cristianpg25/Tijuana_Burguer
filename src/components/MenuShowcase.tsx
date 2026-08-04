@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Flame, Leaf } from "lucide-react";
 import { BurgerStack } from "@/components/BurgerStack";
-import { menu } from "@/lib/site-config";
+import { menu } from "@/lib/menu";
 
 export function MenuShowcase() {
   return (
@@ -27,7 +27,7 @@ export function MenuShowcase() {
             className="absolute right-0 bottom-12 z-20 hidden animate-float-slower items-center gap-1.5 rounded-full bg-(--color-terracotta) px-3.5 py-1.5 text-xs font-bold text-(--color-cream-soft) shadow-lg sm:flex"
             style={{ animationDuration: "7s" }}
           >
-            <Leaf size={13} /> Opción vegetariana
+            <Leaf size={13} /> Opción vegetal
           </div>
           <BurgerStack className="w-72 sm:w-80 md:w-[400px]" />
         </div>
@@ -40,20 +40,20 @@ export function MenuShowcase() {
             Descubre nuestra carta
           </h2>
           <p className="mt-5 text-base leading-relaxed text-(--color-ink)/70 sm:text-lg">
-            Capa a capa, cada hamburguesa se monta a mano con ingredientes
-            frescos y salsas caseras. Del smash clásico a los especiales más
-            picantes, hay una Tijuana Burger para cada antojo.
+            Capa a capa, cada burger se monta a mano con ingredientes
+            frescos y salsas caseras. Y más allá de la burger: tacos,
+            quesadillas, burritos y nachos con el mismo nivel de siempre.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-2.5">
             {menu.map((category) => (
-              <a
+              <Link
                 key={category.id}
-                href={`#${category.id}`}
+                href={`/carta#${category.id}`}
                 className="rounded-full border border-(--color-ink)/15 bg-white px-4 py-2 text-sm font-semibold text-(--color-ink)/80 transition-colors hover:border-(--color-mustard) hover:text-(--color-ink)"
               >
                 {category.title}
-              </a>
+              </Link>
             ))}
           </div>
 

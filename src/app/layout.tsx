@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins, Inter } from "next/font/google";
+import { Preloader } from "@/components/Preloader";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -17,7 +18,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Tijuana Burger — Hamburguesas con actitud fronteriza",
   description:
-    "Smash burgers artesanales con alma mexicana. Carta, ubicación y pedidos de Tijuana Burger.",
+    "Burgers, tacos, quesadillas y cocina mexicana frente al mar. Carta, ubicación y pedidos de Tijuana Burger.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${poppins.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-(--color-cream-soft) text-(--color-ink)">
+        <Preloader />
         {children}
       </body>
     </html>

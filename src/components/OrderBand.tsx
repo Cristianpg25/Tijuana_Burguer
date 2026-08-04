@@ -1,4 +1,4 @@
-import { Phone } from "lucide-react";
+import { Bike, CalendarX, Phone } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 
 export function OrderBand() {
@@ -12,29 +12,28 @@ export function OrderBand() {
           Pide donde quieras
         </h2>
         <p className="max-w-lg text-sm leading-relaxed text-(--color-ink)/75 sm:text-base">
-          Disfruta de Tijuana Burger en el local, para llevar o a domicilio a
-          través de tu plataforma favorita.
+          En el local, para llevar o a domicilio: llámanos y te lo
+          preparamos al momento.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3">
-          {siteConfig.delivery.map((d) => (
-            <a
-              key={d.name}
-              href={d.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-(--color-ink) px-6 py-3 text-sm font-bold text-(--color-cream-soft) transition-transform hover:scale-[1.03]"
-            >
-              {d.name}
-            </a>
-          ))}
           <a
-            href={`tel:${siteConfig.phone}`}
+            href={siteConfig.phoneDeliveryHref}
+            className="inline-flex items-center gap-2 rounded-full bg-(--color-ink) px-6 py-3 text-sm font-bold text-(--color-cream-soft) transition-transform hover:scale-[1.03]"
+          >
+            <Bike size={16} /> Delivery · {siteConfig.phoneDelivery}
+          </a>
+          <a
+            href={siteConfig.phoneReservasHref}
             className="inline-flex items-center gap-2 rounded-full border-2 border-(--color-ink) px-6 py-3 text-sm font-bold text-(--color-ink) transition-colors hover:bg-(--color-ink) hover:text-(--color-cream-soft)"
           >
-            <Phone size={16} /> {siteConfig.phoneDisplay}
+            <Phone size={16} /> Reservas &amp; Takeaway
           </a>
         </div>
+
+        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-(--color-ink)/60">
+          <CalendarX size={14} /> Cerramos los {siteConfig.closedDay.toLowerCase()}
+        </p>
       </div>
     </section>
   );

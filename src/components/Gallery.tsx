@@ -1,14 +1,15 @@
-import { Logo } from "@/components/Logo";
+import Image from "next/image";
 import { InstagramIcon } from "@/components/icons/SocialIcons";
 import { siteConfig } from "@/lib/site-config";
+import { stickers } from "@/lib/menu";
 
 const tiles = [
-  "from-(--color-mustard) to-(--color-terracotta)",
-  "from-(--color-teal) to-(--color-teal-dark)",
-  "from-(--color-terracotta) to-(--color-ink)",
-  "from-(--color-mustard-light) to-(--color-mustard-dark)",
-  "from-(--color-ink-soft) to-(--color-teal)",
-  "from-(--color-terracotta-dark) to-(--color-mustard-dark)",
+  { type: "photo" as const, src: "/brand/local-2.jpg", alt: "Fachada de Tijuana Burger" },
+  { type: "sticker" as const, src: stickers.onionRing, gradient: "from-(--color-mustard) to-(--color-terracotta)" },
+  { type: "sticker" as const, src: stickers.loaded, gradient: "from-(--color-teal) to-(--color-teal-dark)" },
+  { type: "photo" as const, src: "/brand/local-1.jpg", alt: "Terraza de Tijuana Burger con vistas al mar" },
+  { type: "sticker" as const, src: stickers.diabla, gradient: "from-(--color-terracotta-dark) to-(--color-mustard-dark)" },
+  { type: "sticker" as const, src: stickers.fries, gradient: "from-(--color-mustard-light) to-(--color-mustard-dark)" },
 ];
 
 export function Gallery() {
@@ -30,21 +31,42 @@ export function Gallery() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-(--color-ink)/15 bg-white px-5 py-2.5 text-sm font-bold text-(--color-ink) transition-colors hover:border-(--color-ink)"
           >
-            <InstagramIcon size={16} /> @tijuanaburger
+            <InstagramIcon size={16} /> @tijuanaburgerterreros
           </a>
         </div>
 
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
-          {tiles.map((gradient, i) => (
-            <div
-              key={i}
-              className={`group relative aspect-square overflow-hidden rounded-2xl bg-gradient-to-br ${gradient}`}
-            >
-              <div className="absolute inset-0 grid place-items-center opacity-40 transition-opacity group-hover:opacity-70">
-                <Logo variant="mark" markClassName="h-8 w-11 text-(--color-cream-soft)" />
+          {tiles.map((tile, i) =>
+            tile.type === "photo" ? (
+              <div
+                key={i}
+                className="group relative aspect-square overflow-hidden rounded-2xl"
+              >
+                <Image
+                  src={tile.src}
+                  alt={tile.alt}
+                  fill
+                  sizes="(min-width: 1024px) 16vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                />
               </div>
-            </div>
-          ))}
+            ) : (
+              <div
+                key={i}
+                className={`group relative aspect-square overflow-hidden rounded-2xl bg-gradient-to-br ${tile.gradient}`}
+              >
+                <div className="absolute inset-0 grid place-items-center p-3">
+                  <Image
+                    src={tile.src}
+                    alt=""
+                    width={200}
+                    height={200}
+                    className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110"
+                  />
+                </div>
+              </div>
+            )
+          )}
         </div>
       </div>
     </section>

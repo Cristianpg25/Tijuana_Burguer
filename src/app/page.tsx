@@ -16,7 +16,7 @@ export default function Home() {
       <main>
         <Hero />
         <MenuShowcase />
-        <MenuHighlights />
+        <MenuHighlights variant="featured" />
         <About />
         <Location />
         <Gallery />

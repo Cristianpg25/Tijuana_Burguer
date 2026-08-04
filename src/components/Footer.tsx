@@ -1,6 +1,6 @@
-import { MapPin } from "lucide-react";
-import { Logo } from "@/components/Logo";
-import { InstagramIcon, TikTokIcon } from "@/components/icons/SocialIcons";
+import { MapPin, Phone } from "lucide-react";
+import { BrandMark } from "@/components/BrandMark";
+import { InstagramIcon, FacebookIcon } from "@/components/icons/SocialIcons";
 import { siteConfig } from "@/lib/site-config";
 
 export function Footer() {
@@ -9,7 +9,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-10 sm:grid-cols-3">
           <div>
-            <Logo />
+            <BrandMark className="w-40" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-(--color-cream-soft)/60">
               {siteConfig.tagline}. Un único local, sin franquicias, con el
               mismo nivel siempre.
@@ -25,13 +25,13 @@ export function Footer() {
                 <InstagramIcon size={16} />
               </a>
               <a
-                href={siteConfig.social.tiktok}
+                href={siteConfig.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="TikTok"
+                aria-label="Facebook"
                 className="grid h-9 w-9 place-items-center rounded-full border border-white/15 transition-colors hover:border-(--color-mustard) hover:text-(--color-mustard)"
               >
-                <TikTokIcon size={16} />
+                <FacebookIcon size={16} />
               </a>
             </div>
           </div>
@@ -65,15 +65,14 @@ export function Footer() {
               className="mt-4 flex items-start gap-2 text-sm text-(--color-cream-soft)/75 transition-colors hover:text-(--color-mustard)"
             >
               <MapPin size={16} className="mt-0.5 shrink-0" />
-              {siteConfig.address.line1}, {siteConfig.address.line2}
-              <br />
               {siteConfig.address.city}
             </a>
             <a
-              href={`tel:${siteConfig.phone}`}
-              className="mt-2 block text-sm text-(--color-cream-soft)/75 transition-colors hover:text-(--color-mustard)"
+              href={siteConfig.phoneDeliveryHref}
+              className="mt-2 flex items-center gap-2 text-sm text-(--color-cream-soft)/75 transition-colors hover:text-(--color-mustard)"
             >
-              {siteConfig.phoneDisplay}
+              <Phone size={16} className="shrink-0" />
+              {siteConfig.phoneDelivery}
             </a>
           </div>
         </div>
