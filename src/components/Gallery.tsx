@@ -1,15 +1,10 @@
 import Image from "next/image";
 import { InstagramIcon } from "@/components/icons/SocialIcons";
 import { siteConfig } from "@/lib/site-config";
-import { stickers } from "@/lib/menu";
 
-const tiles = [
-  { type: "photo" as const, src: "/brand/local-2.jpg", alt: "Fachada de Tijuana Burger" },
-  { type: "sticker" as const, src: stickers.onionRing, gradient: "from-(--color-mustard) to-(--color-terracotta)" },
-  { type: "sticker" as const, src: stickers.loaded, gradient: "from-(--color-teal) to-(--color-teal-dark)" },
-  { type: "photo" as const, src: "/brand/local-1.jpg", alt: "Terraza de Tijuana Burger con vistas al mar" },
-  { type: "sticker" as const, src: stickers.diabla, gradient: "from-(--color-terracotta-dark) to-(--color-mustard-dark)" },
-  { type: "sticker" as const, src: stickers.fries, gradient: "from-(--color-mustard-light) to-(--color-mustard-dark)" },
+const photos = [
+  { src: "/brand/local-2.jpg", alt: "Fachada de Tijuana Burger" },
+  { src: "/brand/local-1.jpg", alt: "Terraza de Tijuana Burger con vistas al mar" },
 ];
 
 export function Gallery() {
@@ -35,38 +30,21 @@ export function Gallery() {
           </a>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
-          {tiles.map((tile, i) =>
-            tile.type === "photo" ? (
-              <div
-                key={i}
-                className="group relative aspect-square overflow-hidden rounded-2xl"
-              >
-                <Image
-                  src={tile.src}
-                  alt={tile.alt}
-                  fill
-                  sizes="(min-width: 1024px) 16vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-              </div>
-            ) : (
-              <div
-                key={i}
-                className={`group relative aspect-square overflow-hidden rounded-2xl bg-gradient-to-br ${tile.gradient}`}
-              >
-                <div className="absolute inset-0 grid place-items-center p-3">
-                  <Image
-                    src={tile.src}
-                    alt=""
-                    width={200}
-                    height={200}
-                    className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110"
-                  />
-                </div>
-              </div>
-            )
-          )}
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          {photos.map((photo) => (
+            <div
+              key={photo.src}
+              className="group relative aspect-[4/3] overflow-hidden rounded-2xl"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(min-width: 640px) 50vw, 100vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+          ))}
         </div>
       </div>
     </section>

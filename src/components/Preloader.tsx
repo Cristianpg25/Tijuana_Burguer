@@ -63,7 +63,7 @@ export function Preloader() {
       aria-hidden={hiding}
     >
       <div className="w-36 animate-breathe sm:w-44">
-        <BrandMark variant="full" priority />
+        <BrandMark variant="full" priority className="h-auto w-full" />
       </div>
       <span className="sr-only">Cargando Tijuana Burger…</span>
     </div>

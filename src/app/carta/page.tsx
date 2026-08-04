@@ -15,7 +15,7 @@ export default function CartaPage() {
     <>
       <Header />
       <main>
-        <section className="bg-(--color-teal) pb-16 pt-40 text-(--color-cream-soft) sm:pt-48">
+        <section className="bg-(--color-teal) pb-16 pt-28 text-(--color-cream-soft) sm:pt-32">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-(--color-mustard)">
               Tijuana Burger

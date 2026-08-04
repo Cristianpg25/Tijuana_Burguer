@@ -36,16 +36,24 @@ export function Header() {
             : "bg-transparent"
         )}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2.5 sm:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 sm:px-8">
           <a
             href="#inicio"
-            className="w-32 shrink-0 transition-opacity hover:opacity-85 sm:w-36"
+            className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-85"
             onClick={() => setOpen(false)}
           >
-            <BrandMark priority />
+            <BrandMark variant="icon" priority className="h-8 w-auto sm:h-9" />
+            <span className="flex flex-col leading-none text-(--color-cream-soft)">
+              <span className="font-display text-sm font-black tracking-tight sm:text-base">
+                TIJUANA
+              </span>
+              <span className="font-display text-[0.5rem] font-medium tracking-[0.3em] text-(--color-mustard)">
+                BURGER
+              </span>
+            </span>
           </a>
 
-          <nav className="hidden items-center gap-8 md:flex">
+          <nav className="hidden items-center gap-7 md:flex">
             {siteConfig.nav.map((item) => (
               <a
                 key={item.href}
@@ -60,20 +68,20 @@ export function Header() {
           <div className="hidden md:block">
             <a
               href={siteConfig.phoneDeliveryHref}
-              className="inline-flex items-center gap-2 rounded-full bg-(--color-mustard) px-5 py-2.5 text-sm font-bold text-(--color-ink) transition-colors hover:bg-(--color-mustard-light)"
+              className="inline-flex items-center gap-2 rounded-full bg-(--color-mustard) px-4 py-2 text-sm font-bold text-(--color-ink) transition-colors hover:bg-(--color-mustard-light)"
             >
-              <Phone size={15} /> Pedir Ahora
+              <Phone size={14} /> Pedir Ahora
             </a>
           </div>
 
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="grid h-10 w-10 place-items-center rounded-full text-(--color-cream-soft) md:hidden"
+            className="grid h-9 w-9 place-items-center rounded-full text-(--color-cream-soft) md:hidden"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
           >
-            {open ? <X size={24} /> : <Menu size={24} />}
+            {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
 

@@ -58,7 +58,6 @@ export const menu: MenuCategory[] = [
   {
     id: "entrantes",
     title: "Entrantes",
-    sticker: stickers.onionRing,
     items: [
       {
         id: "finger-queso",
@@ -134,7 +133,6 @@ export const menu: MenuCategory[] = [
     id: "nachos",
     title: "Nachos",
     note: "Precio 1/2 ración / ración",
-    sticker: stickers.fries,
     items: [
       {
         id: "nachos-clasicos",
@@ -297,7 +295,6 @@ export const menu: MenuCategory[] = [
   {
     id: "papas",
     title: "Papas",
-    sticker: stickers.fries,
     items: [
       { id: "patatas-fritas", name: "Patatas Fritas", price: "4,50 €" },
       {
@@ -455,7 +452,6 @@ export const menu: MenuCategory[] = [
         price: "15,50 €",
         featured: true,
         tag: "Picante",
-        sticker: stickers.diabla,
       },
     ],
   },

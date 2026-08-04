@@ -1,8 +1,6 @@
 import { ChevronDown, MapPin } from "lucide-react";
 import { BrandSeal } from "@/components/BrandSeal";
-import { Sticker } from "@/components/Sticker";
 import { siteConfig } from "@/lib/site-config";
-import { stickers } from "@/lib/menu";
 
 export function Hero() {
   return (
@@ -23,7 +21,7 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-24 pt-40 sm:px-8 sm:pt-48 lg:grid-cols-2 lg:gap-8 lg:pb-28 lg:pt-52">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-24 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-2 lg:gap-8 lg:pb-28 lg:pt-36">
         <div className="max-w-xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-(--color-mustard)/40 bg-(--color-mustard)/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-(--color-mustard)">
             <MapPin size={14} /> Local único · {siteConfig.address.city}
@@ -64,15 +62,6 @@ export function Hero() {
           <BrandSeal className="w-56 sm:w-72 md:w-80" />
         </div>
       </div>
-
-      <Sticker
-        src={stickers.loaded}
-        alt="Hamburguesa Tijuana Burger cargada de ingredientes"
-        size={170}
-        rotate={-10}
-        duration={7}
-        className="absolute -bottom-6 -left-8 hidden sm:block"
-      />
 
       <a
         href="#carta"

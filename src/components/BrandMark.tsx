@@ -18,7 +18,7 @@ export function BrandMark({
         width={464}
         height={475}
         priority={priority}
-        className={cn("h-auto w-full object-contain", className)}
+        className={cn("object-contain", className)}
       />
     );
   }
@@ -30,7 +30,7 @@ export function BrandMark({
       width={1012}
       height={774}
       priority={priority}
-      className={cn("h-auto w-full object-contain", className)}
+      className={cn("object-contain", className)}
     />
   );
 }

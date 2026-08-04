@@ -56,32 +56,29 @@ function CategorySection({
 }) {
   return (
     <div id={id} className="scroll-mt-28">
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <h3 className="font-display text-2xl font-black uppercase tracking-tight text-(--color-teal) sm:text-3xl">
-            {title}
-          </h3>
-          {note && (
-            <p className="mt-1 text-sm text-(--color-ink)/50">{note}</p>
-          )}
-        </div>
+      <h3 className="font-display text-2xl font-black uppercase tracking-tight text-(--color-teal) sm:text-3xl">
+        {title}
+      </h3>
+      {note && <p className="mt-1 text-sm text-(--color-ink)/50">{note}</p>}
+
+      <div className="relative mt-14">
         {sticker && (
           <div
-            className="hidden w-24 shrink-0 animate-float-slow sm:block"
-            style={{ "--float-rot": "-6deg", animationDuration: "6.5s" } as React.CSSProperties}
+            className="absolute -top-11 -left-4 z-20 w-20 animate-float-slow sm:-top-12 sm:-left-7 sm:w-24"
+            style={{ "--float-rot": "-12deg", animationDuration: "6s" } as React.CSSProperties}
           >
             <Image
               src={sticker}
               alt=""
-              width={200}
-              height={200}
-              className="h-full w-full object-contain drop-shadow-[0_10px_16px_rgba(22,20,15,0.2)]"
+              width={220}
+              height={147}
+              className="w-full object-contain drop-shadow-[0_14px_18px_rgba(22,20,15,0.3)]"
             />
           </div>
         )}
-      </div>
-      <div className="mt-4 rounded-2xl bg-white px-5 shadow-[0_2px_16px_rgba(22,20,15,0.05)] sm:px-7">
-        {children}
+        <div className="rounded-2xl bg-white px-5 shadow-[0_2px_16px_rgba(22,20,15,0.05)] sm:px-7">
+          {children}
+        </div>
       </div>
     </div>
   );

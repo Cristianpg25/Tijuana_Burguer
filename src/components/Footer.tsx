@@ -9,7 +9,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-10 sm:grid-cols-3">
           <div>
-            <BrandMark className="w-40" />
+            <BrandMark className="h-auto w-40" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-(--color-cream-soft)/60">
               {siteConfig.tagline}. Un único local, sin franquicias, con el
               mismo nivel siempre.
