@@ -32,11 +32,11 @@ export const siteConfig = {
       "https://www.facebook.com/profile.php?id=61559349645168",
   },
   nav: [
-    { label: "Inicio", href: "#inicio" },
-    { label: "Carta", href: "#carta" },
-    { label: "Nosotros", href: "#nosotros" },
-    { label: "Nuestro Local", href: "#local" },
-    { label: "Contacto", href: "#contacto" },
+    { label: "Inicio", href: "/" },
+    { label: "Carta", href: "/carta" },
+    { label: "Nosotros", href: "/#nosotros" },
+    { label: "Nuestro Local", href: "/#local" },
+    { label: "Contacto", href: "/#contacto" },
   ],
 } as const;
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, Phone, X } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import { TopBar } from "@/components/TopBar";
@@ -37,8 +38,8 @@ export function Header() {
         )}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 sm:px-8">
-          <a
-            href="#inicio"
+          <Link
+            href="/"
             className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-85"
             onClick={() => setOpen(false)}
           >
@@ -51,17 +52,17 @@ export function Header() {
                 BURGER
               </span>
             </span>
-          </a>
+          </Link>
 
           <nav className="hidden items-center gap-7 md:flex">
             {siteConfig.nav.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className="text-sm font-semibold tracking-wide text-(--color-cream-soft)/85 transition-colors hover:text-(--color-mustard)"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -89,14 +90,14 @@ export function Header() {
           <div className="border-t border-(--color-cream-soft)/10 bg-(--color-ink) px-5 pb-8 pt-4 md:hidden">
             <nav className="flex flex-col gap-1">
               {siteConfig.nav.map((item) => (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className="rounded-lg px-3 py-3 text-base font-semibold text-(--color-cream-soft) hover:bg-white/5"
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
               <a
                 href={siteConfig.phoneDeliveryHref}

@@ -6,15 +6,15 @@ export function About() {
   return (
     <section id="nosotros" className="relative overflow-hidden bg-(--color-ink) py-24 text-(--color-cream-soft) sm:py-28">
       <div
-        className="pointer-events-none absolute right-6 top-6 z-10 hidden w-36 animate-float-slow lg:block"
+        className="pointer-events-none absolute right-4 top-4 z-10 hidden w-52 animate-float-slow lg:block xl:w-64"
         style={{ animationDuration: "7s", "--float-rot": "8deg" } as React.CSSProperties}
       >
         <Image
           src={stickers.baconCheeseburger}
           alt=""
-          width={300}
-          height={300}
-          className="w-full object-contain drop-shadow-[0_20px_24px_rgba(0,0,0,0.4)]"
+          width={480}
+          height={480}
+          className="w-full object-contain drop-shadow-[0_24px_28px_rgba(0,0,0,0.4)]"
         />
       </div>
 

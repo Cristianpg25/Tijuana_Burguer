@@ -69,13 +69,13 @@ function CategorySection({
 // Pegatinas flotantes puramente decorativas, repartidas por los márgenes
 // de la carta (no van pegadas a ninguna categoría en concreto).
 const marginStickers = [
-  { src: stickers.onionRing, side: "left", top: "6%", size: "w-28", rotate: -10, duration: 6.5 },
-  { src: stickers.nachos, side: "right", top: "16%", size: "w-32", rotate: 8, duration: 7.5 },
-  { src: stickers.baconCheeseburger, side: "left", top: "34%", size: "w-28", rotate: 7, duration: 6 },
-  { src: stickers.burrito, side: "right", top: "48%", size: "w-32", rotate: -8, duration: 7 },
-  { src: stickers.fries, side: "left", top: "63%", size: "w-24", rotate: 10, duration: 6.8 },
-  { src: stickers.eggsBurger, side: "right", top: "76%", size: "w-32", rotate: -6, duration: 6.2 },
-  { src: stickers.diabla, side: "left", top: "90%", size: "w-28", rotate: 9, duration: 7.2 },
+  { src: stickers.onionRing, side: "left", top: "6%", size: "w-40", rotate: -10, duration: 6.5 },
+  { src: stickers.nachos, side: "right", top: "16%", size: "w-44", rotate: 8, duration: 7.5 },
+  { src: stickers.baconCheeseburger, side: "left", top: "34%", size: "w-40", rotate: 7, duration: 6 },
+  { src: stickers.burrito, side: "right", top: "48%", size: "w-44", rotate: -8, duration: 7 },
+  { src: stickers.fries, side: "left", top: "63%", size: "w-36", rotate: 10, duration: 6.8 },
+  { src: stickers.eggsBurger, side: "right", top: "76%", size: "w-44", rotate: -6, duration: 6.2 },
+  { src: stickers.diabla, side: "left", top: "90%", size: "w-40", rotate: 9, duration: 7.2 },
 ] as const;
 
 export function MenuHighlights({
@@ -145,7 +145,7 @@ export function MenuHighlights({
           <div
             key={i}
             className={`pointer-events-none absolute z-0 hidden animate-float-slow xl:block ${s.size} ${
-              s.side === "left" ? "xl:-left-16 2xl:-left-32" : "xl:-right-16 2xl:-right-32"
+              s.side === "left" ? "xl:-left-20 2xl:-left-40" : "xl:-right-20 2xl:-right-40"
             }`}
             style={
               {
@@ -158,9 +158,9 @@ export function MenuHighlights({
             <Image
               src={s.src}
               alt=""
-              width={260}
-              height={200}
-              className="w-full object-contain drop-shadow-[0_16px_20px_rgba(22,20,15,0.25)]"
+              width={360}
+              height={280}
+              className="w-full object-contain drop-shadow-[0_18px_22px_rgba(22,20,15,0.25)]"
             />
           </div>
         ))}

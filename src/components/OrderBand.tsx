@@ -10,15 +10,15 @@ export function OrderBand() {
       className="relative overflow-hidden bg-(--color-mustard) py-16 text-(--color-ink) sm:py-20"
     >
       <div
-        className="pointer-events-none absolute left-4 bottom-2 z-10 hidden w-32 animate-float-slower lg:block"
+        className="pointer-events-none absolute left-2 bottom-0 z-10 hidden w-44 animate-float-slower lg:block xl:w-56"
         style={{ animationDuration: "7.5s", "--float-rot": "-7deg" } as React.CSSProperties}
       >
         <Image
           src={stickers.nachos}
           alt=""
-          width={280}
-          height={280}
-          className="w-full object-contain drop-shadow-[0_18px_22px_rgba(22,20,15,0.3)]"
+          width={420}
+          height={420}
+          className="w-full object-contain drop-shadow-[0_20px_24px_rgba(22,20,15,0.3)]"
         />
       </div>
 

@@ -36,7 +36,7 @@ export function MenuShowcase() {
       />
 
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-2 lg:gap-10">
-        <div className="relative order-2 mx-auto w-full max-w-md lg:order-1">
+        <div className="relative order-2 mx-auto w-full max-w-xl lg:order-1">
           {weeklyBurger.tags.map((tag, i) => {
             const Icon = icons[tag.icon];
             const pos = tagPositions[i % tagPositions.length];
@@ -59,14 +59,14 @@ export function MenuShowcase() {
 
           <div className="relative">
             <div
-              className="pointer-events-none absolute inset-0 mx-auto h-56 w-56 rounded-full bg-(--color-mustard)/15 blur-2xl"
+              className="pointer-events-none absolute inset-0 mx-auto h-72 w-72 rounded-full bg-(--color-mustard)/15 blur-2xl sm:h-80 sm:w-80"
               aria-hidden="true"
             />
             <Image
               src={weeklyBurger.image}
               alt={weeklyBurger.name}
-              width={520}
-              height={512}
+              width={640}
+              height={630}
               className="relative w-full object-contain drop-shadow-[0_30px_36px_rgba(22,20,15,0.35)]"
               priority
             />

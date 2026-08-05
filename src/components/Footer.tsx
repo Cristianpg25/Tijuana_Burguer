@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import { InstagramIcon, FacebookIcon } from "@/components/icons/SocialIcons";
@@ -43,12 +44,12 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {siteConfig.nav.map((item) => (
                 <li key={item.href}>
-                  <a
+                  <Link
                     href={item.href}
                     className="text-(--color-cream-soft)/75 transition-colors hover:text-(--color-mustard)"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
