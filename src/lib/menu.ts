@@ -349,6 +349,7 @@ export const menu: MenuCategory[] = [
         price: "15,50 €",
         featured: true,
         tag: "La firma de la casa",
+        sticker: stickers.loaded,
       },
       {
         id: "la-clasica",
@@ -452,6 +453,7 @@ export const menu: MenuCategory[] = [
         price: "15,50 €",
         featured: true,
         tag: "Picante",
+        sticker: stickers.diabla,
       },
     ],
   },

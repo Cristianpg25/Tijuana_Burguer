@@ -1,7 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Flame, Leaf } from "lucide-react";
 import { BurgerStack } from "@/components/BurgerStack";
-import { menu } from "@/lib/menu";
+import { menu, stickers } from "@/lib/menu";
 
 export function MenuShowcase() {
   return (
@@ -13,6 +14,19 @@ export function MenuShowcase() {
         className="pointer-events-none absolute right-0 top-0 h-72 w-72 rounded-full bg-(--color-terracotta)/10 blur-3xl"
         aria-hidden="true"
       />
+
+      <div
+        className="pointer-events-none absolute -right-8 top-8 z-10 hidden w-48 animate-float-slow sm:block lg:w-64"
+        style={{ "--float-rot": "9deg", animationDuration: "7s" } as React.CSSProperties}
+      >
+        <Image
+          src={stickers.fries}
+          alt=""
+          width={520}
+          height={347}
+          className="w-full object-contain drop-shadow-[0_24px_32px_rgba(22,20,15,0.3)]"
+        />
+      </div>
 
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-10">
         <div className="relative order-2 lg:order-1">

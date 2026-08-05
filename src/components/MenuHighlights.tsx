@@ -61,18 +61,18 @@ function CategorySection({
       </h3>
       {note && <p className="mt-1 text-sm text-(--color-ink)/50">{note}</p>}
 
-      <div className="relative mt-14">
+      <div className="relative mt-20 sm:mt-24">
         {sticker && (
           <div
-            className="absolute -top-11 -left-4 z-20 w-20 animate-float-slow sm:-top-12 sm:-left-7 sm:w-24"
-            style={{ "--float-rot": "-12deg", animationDuration: "6s" } as React.CSSProperties}
+            className="absolute -top-20 -left-6 z-20 w-40 animate-float-slow sm:-top-24 sm:-left-10 sm:w-52"
+            style={{ "--float-rot": "-10deg", animationDuration: "6s" } as React.CSSProperties}
           >
             <Image
               src={sticker}
               alt=""
-              width={220}
-              height={147}
-              className="w-full object-contain drop-shadow-[0_14px_18px_rgba(22,20,15,0.3)]"
+              width={420}
+              height={280}
+              className="w-full object-contain drop-shadow-[0_22px_28px_rgba(22,20,15,0.35)]"
             />
           </div>
         )}
@@ -102,31 +102,39 @@ export function MenuHighlights({
             </h2>
           </div>
 
-          <div className="mt-14 grid gap-5 sm:grid-cols-2">
+          <div className="mt-14 grid gap-8 sm:grid-cols-2">
             {featuredItems.map((item) => (
               <article
                 key={item.id}
-                className="group flex gap-4 rounded-2xl bg-white p-4 shadow-[0_2px_16px_rgba(22,20,15,0.06)] transition-shadow hover:shadow-[0_8px_28px_rgba(22,20,15,0.12)] sm:p-5"
+                className="group overflow-hidden rounded-2xl bg-white shadow-[0_2px_16px_rgba(22,20,15,0.06)] transition-shadow hover:shadow-[0_10px_32px_rgba(22,20,15,0.14)]"
               >
-                <div className="relative grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-(--color-mustard) to-(--color-terracotta) text-(--color-cream-soft) sm:h-24 sm:w-24">
+                <div className="relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-br from-(--color-mustard) to-(--color-terracotta) sm:h-56">
                   {item.sticker ? (
-                    <Image
-                      src={item.sticker}
-                      alt=""
-                      width={120}
-                      height={120}
-                      className="h-full w-full object-cover"
-                    />
+                    <div
+                      className="w-[85%] animate-float-slow transition-transform duration-500 group-hover:scale-105"
+                      style={{ "--float-rot": "-6deg", animationDuration: "6.5s" } as React.CSSProperties}
+                    >
+                      <Image
+                        src={item.sticker}
+                        alt=""
+                        width={480}
+                        height={320}
+                        className="h-full w-full object-contain drop-shadow-[0_20px_28px_rgba(22,20,15,0.35)]"
+                      />
+                    </div>
                   ) : (
-                    <Logo variant="mark" markClassName="h-9 w-12 opacity-90" />
+                    <Logo
+                      variant="mark"
+                      markClassName="h-16 w-20 text-(--color-cream-soft) opacity-90 sm:h-20 sm:w-24"
+                    />
                   )}
                 </div>
-                <div className="flex flex-1 flex-col">
+                <div className="flex flex-col p-5 sm:p-6">
                   <div className="flex items-start justify-between gap-2">
-                    <h4 className="font-display text-base font-bold text-(--color-ink) sm:text-lg">
+                    <h4 className="font-display text-lg font-bold text-(--color-ink) sm:text-xl">
                       {item.name}
                     </h4>
-                    <span className="whitespace-nowrap font-display text-base font-bold text-(--color-terracotta)">
+                    <span className="whitespace-nowrap font-display text-lg font-bold text-(--color-terracotta)">
                       {item.price}
                     </span>
                   </div>
@@ -136,7 +144,7 @@ export function MenuHighlights({
                     </p>
                   )}
                   {item.tag && (
-                    <div className="mt-auto flex flex-wrap gap-2 pt-3">
+                    <div className="mt-3 flex flex-wrap gap-2">
                       <span className="rounded-full bg-(--color-teal)/10 px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wide text-(--color-teal)">
                         {item.tag}
                       </span>
