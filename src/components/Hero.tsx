@@ -8,16 +8,18 @@ export function Hero() {
       id="inicio"
       className="relative overflow-hidden bg-(--color-teal) text-(--color-cream-soft)"
     >
-      <div
-        className="absolute inset-0 bg-noise opacity-[0.06]"
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
         aria-hidden="true"
-      />
+        className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+      >
+        <source src="/brand/hero.mp4" type="video/mp4" />
+      </video>
       <div
-        className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-(--color-mustard)/20 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-(--color-terracotta)/25 blur-3xl"
+        className="absolute inset-0 bg-gradient-to-b from-(--color-ink)/55 via-(--color-teal)/40 to-(--color-ink)/65"
         aria-hidden="true"
       />
 
