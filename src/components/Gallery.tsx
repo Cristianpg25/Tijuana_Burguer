@@ -3,8 +3,9 @@ import { InstagramIcon } from "@/components/icons/SocialIcons";
 import { siteConfig } from "@/lib/site-config";
 
 const photos = [
-  { src: "/brand/local-2.jpg", alt: "Fachada de Tijuana Burger" },
-  { src: "/brand/local-1.jpg", alt: "Terraza de Tijuana Burger con vistas al mar" },
+  { src: "/brand/local-4.jpg", alt: "Rótulo de Tijuana Burger al atardecer" },
+  { src: "/brand/local-3.jpg", alt: "Terraza de Tijuana Burger" },
+  { src: "/brand/local-5.jpg", alt: "Comedor interior de Tijuana Burger" },
 ];
 
 export function Gallery() {
@@ -30,7 +31,7 @@ export function Gallery() {
           </a>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+        <div className="mt-10 grid gap-4 sm:grid-cols-3">
           {photos.map((photo) => (
             <div
               key={photo.src}

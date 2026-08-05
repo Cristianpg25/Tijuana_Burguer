@@ -1,8 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Flame, Leaf } from "lucide-react";
-import { BurgerStack } from "@/components/BurgerStack";
-import { menu, stickers } from "@/lib/menu";
+import {
+  ArrowRight,
+  Flame,
+  Layers,
+  Sparkles,
+  Utensils,
+  type LucideIcon,
+} from "lucide-react";
+import { weeklyBurger } from "@/lib/weekly-burger";
+
+const icons: Record<string, LucideIcon> = {
+  layers: Layers,
+  flame: Flame,
+  sparkles: Sparkles,
+  utensils: Utensils,
+};
+
+const tagPositions = [
+  { className: "left-2 top-4 sm:-left-4 sm:top-8", bg: "bg-(--color-teal)", rotate: -8, duration: 6 },
+  { className: "right-2 top-0 sm:-right-6 sm:top-4", bg: "bg-(--color-terracotta)", rotate: 7, duration: 6.8 },
+  { className: "left-0 bottom-16 sm:-left-8 sm:bottom-20", bg: "bg-(--color-mustard-dark)", rotate: 9, duration: 7.2 },
+  { className: "right-0 bottom-4 sm:-right-4 sm:bottom-8", bg: "bg-(--color-ink)", rotate: -6, duration: 6.4 },
+];
 
 export function MenuShowcase() {
   return (
@@ -15,65 +35,65 @@ export function MenuShowcase() {
         aria-hidden="true"
       />
 
-      <div
-        className="pointer-events-none absolute -right-8 top-8 z-10 hidden w-48 animate-float-slow sm:block lg:w-64"
-        style={{ "--float-rot": "9deg", animationDuration: "7s" } as React.CSSProperties}
-      >
-        <Image
-          src={stickers.fries}
-          alt=""
-          width={520}
-          height={347}
-          className="w-full object-contain drop-shadow-[0_24px_32px_rgba(22,20,15,0.3)]"
-        />
-      </div>
+      <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-2 lg:gap-10">
+        <div className="relative order-2 mx-auto w-full max-w-md lg:order-1">
+          {weeklyBurger.tags.map((tag, i) => {
+            const Icon = icons[tag.icon];
+            const pos = tagPositions[i % tagPositions.length];
+            return (
+              <div
+                key={tag.label}
+                className={`absolute z-20 hidden animate-float-slow items-center gap-1.5 rounded-full ${pos.bg} px-3.5 py-1.5 text-xs font-bold text-(--color-cream-soft) shadow-lg sm:flex ${pos.className}`}
+                style={
+                  {
+                    animationDuration: `${pos.duration}s`,
+                    "--float-rot": `${pos.rotate}deg`,
+                  } as React.CSSProperties
+                }
+              >
+                {Icon && <Icon size={13} className="text-(--color-mustard)" />}
+                {tag.label}
+              </div>
+            );
+          })}
 
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-10">
-        <div className="relative order-2 lg:order-1">
-          <div
-            className="absolute left-4 top-2 z-20 hidden animate-float-slow items-center gap-1.5 rounded-full bg-(--color-teal) px-3.5 py-1.5 text-xs font-bold text-(--color-cream-soft) shadow-lg sm:flex"
-            style={{ animationDuration: "5.5s" }}
-          >
-            <Flame size={13} className="text-(--color-mustard)" /> Picante
-            real
+          <div className="relative">
+            <div
+              className="pointer-events-none absolute inset-0 mx-auto h-56 w-56 rounded-full bg-(--color-mustard)/15 blur-2xl"
+              aria-hidden="true"
+            />
+            <Image
+              src={weeklyBurger.image}
+              alt={weeklyBurger.name}
+              width={520}
+              height={512}
+              className="relative w-full object-contain drop-shadow-[0_30px_36px_rgba(22,20,15,0.35)]"
+              priority
+            />
           </div>
-          <div
-            className="absolute right-0 bottom-12 z-20 hidden animate-float-slower items-center gap-1.5 rounded-full bg-(--color-terracotta) px-3.5 py-1.5 text-xs font-bold text-(--color-cream-soft) shadow-lg sm:flex"
-            style={{ animationDuration: "7s" }}
-          >
-            <Leaf size={13} /> Opción vegetal
-          </div>
-          <BurgerStack className="w-72 sm:w-80 md:w-[400px]" />
         </div>
 
         <div className="order-1 max-w-xl lg:order-2">
           <span className="text-xs font-bold uppercase tracking-[0.25em] text-(--color-terracotta)">
-            La carta
+            Burger de la semana
           </span>
           <h2 className="font-display mt-3 text-4xl font-black uppercase leading-[0.95] tracking-tight text-(--color-ink) sm:text-5xl">
-            Descubre nuestra carta
+            {weeklyBurger.name}
           </h2>
           <p className="mt-5 text-base leading-relaxed text-(--color-ink)/70 sm:text-lg">
-            Capa a capa, cada burger se monta a mano con ingredientes
-            frescos y salsas caseras. Y más allá de la burger: tacos,
-            quesadillas, burritos y nachos con el mismo nivel de siempre.
+            {weeklyBurger.description}
+          </p>
+          <p className="font-display mt-4 text-2xl font-bold text-(--color-terracotta)">
+            {weeklyBurger.price}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-2.5">
-            {menu.map((category) => (
-              <Link
-                key={category.id}
-                href={`/carta#${category.id}`}
-                className="rounded-full border border-(--color-ink)/15 bg-white px-4 py-2 text-sm font-semibold text-(--color-ink)/80 transition-colors hover:border-(--color-mustard) hover:text-(--color-ink)"
-              >
-                {category.title}
-              </Link>
-            ))}
-          </div>
+          <p className="mt-6 text-sm text-(--color-ink)/50">
+            Cambiamos la burger de la semana a menudo — vuelve por aquí para ver la próxima.
+          </p>
 
           <Link
             href="/carta"
-            className="mt-9 inline-flex items-center gap-2 rounded-full bg-(--color-ink) px-7 py-3.5 text-sm font-bold text-(--color-cream-soft) transition-transform hover:scale-[1.03] hover:bg-(--color-ink-soft)"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-(--color-ink) px-7 py-3.5 text-sm font-bold text-(--color-cream-soft) transition-transform hover:scale-[1.03] hover:bg-(--color-ink-soft)"
           >
             Ver Carta Completa
             <ArrowRight size={16} />

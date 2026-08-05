@@ -22,12 +22,12 @@ export function BrandSeal({ className }: { className?: string }) {
         />
         <text
           fill="var(--color-cream-soft)"
-          fontSize="12.5"
-          letterSpacing="4"
+          fontSize="11.5"
+          letterSpacing="2.5"
           className="font-display font-semibold uppercase"
         >
-          <textPath href="#seal-circle" startOffset="0%">
-            Tijuana Burger · Local Único · Sabor Callejero ·
+          <textPath href="#seal-circle" startOffset="2%">
+            Sabor Callejero · Actitud Fronteriza
           </textPath>
         </text>
       </svg>

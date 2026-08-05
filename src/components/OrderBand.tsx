@@ -1,13 +1,28 @@
+import Image from "next/image";
 import { Bike, CalendarX, Phone } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import { stickers } from "@/lib/menu";
 
 export function OrderBand() {
   return (
     <section
       id="contacto"
-      className="bg-(--color-mustard) py-16 text-(--color-ink) sm:py-20"
+      className="relative overflow-hidden bg-(--color-mustard) py-16 text-(--color-ink) sm:py-20"
     >
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-8 px-5 text-center sm:px-8">
+      <div
+        className="pointer-events-none absolute left-4 bottom-2 z-10 hidden w-32 animate-float-slower lg:block"
+        style={{ animationDuration: "7.5s", "--float-rot": "-7deg" } as React.CSSProperties}
+      >
+        <Image
+          src={stickers.nachos}
+          alt=""
+          width={280}
+          height={280}
+          className="w-full object-contain drop-shadow-[0_18px_22px_rgba(22,20,15,0.3)]"
+        />
+      </div>
+
+      <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-8 px-5 text-center sm:px-8">
         <h2 className="font-display text-3xl font-black uppercase tracking-tight sm:text-4xl">
           Pide donde quieras
         </h2>

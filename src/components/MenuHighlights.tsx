@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Flame } from "lucide-react";
 import { Logo } from "@/components/Logo";
-import { menu, extras, featuredItems, type MenuItem } from "@/lib/menu";
+import { menu, extras, featuredItems, stickers, type MenuItem } from "@/lib/menu";
 
 function ItemRow({ item }: { item: MenuItem }) {
   return (
@@ -45,13 +45,11 @@ function CategorySection({
   id,
   title,
   note,
-  sticker,
   children,
 }: {
   id: string;
   title: string;
   note?: string;
-  sticker?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -61,28 +59,24 @@ function CategorySection({
       </h3>
       {note && <p className="mt-1 text-sm text-(--color-ink)/50">{note}</p>}
 
-      <div className="relative mt-20 sm:mt-24">
-        {sticker && (
-          <div
-            className="absolute -top-20 -left-6 z-20 w-40 animate-float-slow sm:-top-24 sm:-left-10 sm:w-52"
-            style={{ "--float-rot": "-10deg", animationDuration: "6s" } as React.CSSProperties}
-          >
-            <Image
-              src={sticker}
-              alt=""
-              width={420}
-              height={280}
-              className="w-full object-contain drop-shadow-[0_22px_28px_rgba(22,20,15,0.35)]"
-            />
-          </div>
-        )}
-        <div className="rounded-2xl bg-white px-5 shadow-[0_2px_16px_rgba(22,20,15,0.05)] sm:px-7">
-          {children}
-        </div>
+      <div className="mt-4 rounded-2xl bg-white px-5 shadow-[0_2px_16px_rgba(22,20,15,0.05)] sm:px-7">
+        {children}
       </div>
     </div>
   );
 }
+
+// Pegatinas flotantes puramente decorativas, repartidas por los márgenes
+// de la carta (no van pegadas a ninguna categoría en concreto).
+const marginStickers = [
+  { src: stickers.onionRing, side: "left", top: "6%", size: "w-28", rotate: -10, duration: 6.5 },
+  { src: stickers.nachos, side: "right", top: "16%", size: "w-32", rotate: 8, duration: 7.5 },
+  { src: stickers.baconCheeseburger, side: "left", top: "34%", size: "w-28", rotate: 7, duration: 6 },
+  { src: stickers.burrito, side: "right", top: "48%", size: "w-32", rotate: -8, duration: 7 },
+  { src: stickers.fries, side: "left", top: "63%", size: "w-24", rotate: 10, duration: 6.8 },
+  { src: stickers.eggsBurger, side: "right", top: "76%", size: "w-32", rotate: -6, duration: 6.2 },
+  { src: stickers.diabla, side: "left", top: "90%", size: "w-28", rotate: 9, duration: 7.2 },
+] as const;
 
 export function MenuHighlights({
   variant = "full",
@@ -109,25 +103,10 @@ export function MenuHighlights({
                 className="group overflow-hidden rounded-2xl bg-white shadow-[0_2px_16px_rgba(22,20,15,0.06)] transition-shadow hover:shadow-[0_10px_32px_rgba(22,20,15,0.14)]"
               >
                 <div className="relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-br from-(--color-mustard) to-(--color-terracotta) sm:h-56">
-                  {item.sticker ? (
-                    <div
-                      className="w-[85%] animate-float-slow transition-transform duration-500 group-hover:scale-105"
-                      style={{ "--float-rot": "-6deg", animationDuration: "6.5s" } as React.CSSProperties}
-                    >
-                      <Image
-                        src={item.sticker}
-                        alt=""
-                        width={480}
-                        height={320}
-                        className="h-full w-full object-contain drop-shadow-[0_20px_28px_rgba(22,20,15,0.35)]"
-                      />
-                    </div>
-                  ) : (
-                    <Logo
-                      variant="mark"
-                      markClassName="h-16 w-20 text-(--color-cream-soft) opacity-90 sm:h-20 sm:w-24"
-                    />
-                  )}
+                  <Logo
+                    variant="mark"
+                    markClassName="h-16 w-20 text-(--color-cream-soft) opacity-90 sm:h-20 sm:w-24"
+                  />
                 </div>
                 <div className="flex flex-col p-5 sm:p-6">
                   <div className="flex items-start justify-between gap-2">
@@ -161,8 +140,32 @@ export function MenuHighlights({
 
   return (
     <section className="bg-(--color-cream) py-24 sm:py-28">
-      <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <div className="space-y-14">
+      <div className="relative mx-auto max-w-4xl px-5 sm:px-8">
+        {marginStickers.map((s, i) => (
+          <div
+            key={i}
+            className={`pointer-events-none absolute z-0 hidden animate-float-slow xl:block ${s.size} ${
+              s.side === "left" ? "xl:-left-16 2xl:-left-32" : "xl:-right-16 2xl:-right-32"
+            }`}
+            style={
+              {
+                top: s.top,
+                animationDuration: `${s.duration}s`,
+                "--float-rot": `${s.rotate}deg`,
+              } as React.CSSProperties
+            }
+          >
+            <Image
+              src={s.src}
+              alt=""
+              width={260}
+              height={200}
+              className="w-full object-contain drop-shadow-[0_16px_20px_rgba(22,20,15,0.25)]"
+            />
+          </div>
+        ))}
+
+        <div className="relative space-y-14">
           {menu.map((category) => {
             const groups = Array.from(
               new Set(category.items.map((i) => i.group).filter(Boolean))
@@ -175,7 +178,6 @@ export function MenuHighlights({
                 id={category.id}
                 title={category.title}
                 note={category.note}
-                sticker={category.sticker}
               >
                 {groups.length > 0 ? (
                   <>
@@ -204,7 +206,7 @@ export function MenuHighlights({
         </div>
 
         {extras.length > 0 && (
-          <p className="mt-10 text-center text-sm text-(--color-ink)/50">
+          <p className="relative mt-10 text-center text-sm text-(--color-ink)/50">
             {extras.map((e) => `${e.name} +${e.price}`).join(" · ")}
           </p>
         )}

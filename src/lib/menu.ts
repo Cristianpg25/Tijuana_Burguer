@@ -25,6 +25,11 @@ export const stickers = {
   loaded: "/brand/sticker-2.png",
   fries: "/brand/sticker-3.png",
   diabla: "/brand/sticker-4.png",
+  weeklyBurger: "/brand/sticker-5.png",
+  baconCheeseburger: "/brand/sticker-6.png",
+  eggsBurger: "/brand/sticker-7.png",
+  nachos: "/brand/sticker-8.png",
+  burrito: "/brand/sticker-9.png",
 };
 
 export const menu: MenuCategory[] = [
